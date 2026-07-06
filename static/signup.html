@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Fresh2Finish</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="signup">
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Expiry Analyzer</p>
+                <h1>Fresh2Finish</h1>
+                <p class="hero-copy">Create your account to start tracking groceries and keep your kitchen organized.</p>
+            </div>
+            <button class="theme-toggle" type="button" id="themeToggle">Switch Theme</button>
+        </header>
+
+        <main class="auth-layout">
+            <section class="auth-panel intro-panel">
+                <h2>Start tracking smarter from your first item.</h2>
+                <p>Create a browser-based account to save your grocery list, estimate expiry dates, and keep waste costs visible.</p>
+                <div class="feature-list">
+                    <div class="feature-chip">Quick signup</div>
+                    <div class="feature-chip">Saved grocery lists</div>
+                    <div class="feature-chip">Simple frontend app</div>
+                </div>
+            </section>
+
+            <section class="auth-panel forms-panel">
+                <form id="signupForm" class="auth-form">
+                    <h2>Create account</h2>
+                    <p class="form-copy">Sign up and go straight to your dashboard.</p>
+                    <label for="signupName">Full Name</label>
+                    <input id="signupName" type="text" placeholder="Your name" required>
+                    <label for="signupEmail">Email</label>
+                    <input id="signupEmail" type="email" placeholder="you@example.com" required>
+                    <label for="signupPassword">Password</label>
+                    <input id="signupPassword" type="password" placeholder="Minimum 6 characters" required>
+                    <button class="primary-button" type="submit">Sign Up</button>
+                </form>
+
+                <p id="authMessage" class="message-text" aria-live="polite"></p>
+                <p class="switch-copy">Already have an account? <a class="text-link" href="login.html">Login here</a></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

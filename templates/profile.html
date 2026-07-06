@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Expiry Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top right, rgba(47, 143, 78, 0.14), transparent 26%),
+                        linear-gradient(180deg, #f8fbf5 0%, #f5f8f2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .profile-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(20, 48, 32, 0.08);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            color: #143020;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .profile-icon-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #2f8f4e;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 36px;
+            margin-right: 20px;
+        }
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #143020;
+        }
+        .profile-info {
+            margin-bottom: 30px;
+        }
+        .info-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8fbf5;
+            border-radius: 14px;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #2f8f4e;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .info-value {
+            color: #143020;
+            font-size: 16px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .logout-btn {
+            background: #2f8f4e;
+            color: white;
+        }
+        .dashboard-btn {
+            background: #143020;
+            color: white;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .success-message {
+            color: #2f8f4e;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <h1>Profile</h1>
+        <div class="success-message" id="successMessage"></div>
+        <div class="profile-header">
+            <div class="profile-icon-large" id="profileIconLarge">{{ user.username[0]|upper }}</div>
+            <div class="profile-name">{{ user.username }}</div>
+        </div>
+        <div class="profile-info">
+            <div class="info-item">
+                <div class="info-label">Username</div>
+                <div class="info-value" id="username">{{ user.username }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value" id="email">{{ user.email }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Member Since</div>
+                <div class="info-value" id="created_at">{{ user.created_at }}</div>
+            </div>
+        </div>
+        <div class="button-group">
+            <button class="dashboard-btn" onclick="goToDashboard()">Dashboard</button>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            window.location.href = '/dashboard';
+        }
+
+        async function logout() {
+            try {
+                const response = await fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = '/login';
+                } else {
+                    alert('Logout failed');
+                }
+            } catch (error) {
+                alert('An error occurred. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

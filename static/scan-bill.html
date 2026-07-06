@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Receipt</title>
+    <style>
+        :root {
+            --green: #2e7d32;
+            --green-strong: #25682a;
+            --green-soft: #edf7ee;
+            --green-border: #b9d8bb;
+            --text: #17301a;
+            --muted: #6a7b6c;
+            --white: #ffffff;
+            --shadow: 0 28px 70px rgba(27, 67, 32, 0.18);
+            --radius-xl: 30px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top, rgba(46, 125, 50, 0.22), transparent 38%),
+                linear-gradient(180deg, #f5fbf5 0%, #edf6ef 100%);
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .screen-glow {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(46, 125, 50, 0.15), transparent 24%),
+                radial-gradient(circle at 80% 15%, rgba(46, 125, 50, 0.1), transparent 22%);
+            pointer-events: none;
+        }
+
+        .modal-shell {
+            width: min(100%, 430px);
+            animation: modalEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal {
+            position: relative;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: #f4f8f4;
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.05);
+            background: #eaf4eb;
+        }
+
+        h1 {
+            margin: 6px 0 22px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .upload-box {
+            position: relative;
+            border: 2px dashed var(--green-border);
+            border-radius: 24px;
+            background: linear-gradient(180deg, #fcfefc 0%, var(--green-soft) 100%);
+            padding: 30px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .upload-box:hover,
+        .upload-box:focus-within,
+        .upload-box.is-active {
+            transform: translateY(-2px);
+            border-color: var(--green);
+            box-shadow: 0 16px 30px rgba(46, 125, 50, 0.12);
+        }
+
+        .upload-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            background: var(--white);
+            color: var(--green);
+            box-shadow: 0 12px 28px rgba(46, 125, 50, 0.13);
+        }
+
+        .upload-icon svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .upload-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .upload-subtitle {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .preview-card,
+        .ocr-card {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            background: #f9fcf9;
+            border: 1px solid rgba(46, 125, 50, 0.12);
+            animation: fadeUp 0.35s ease;
+        }
+
+        .section-label {
+            margin: 0 0 12px;
+            color: var(--green);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .preview-card img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            background: #edf4ee;
+        }
+
+        .spinner-wrap {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: #f3faf3;
+            color: var(--green-strong);
+            font-weight: 600;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .spinner-wrap.is-visible {
+            display: inline-flex;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(46, 125, 50, 0.18);
+            border-top-color: var(--green);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+
+        .ocr-text {
+            margin: 0;
+            white-space: pre-wrap;
+            color: #28432a;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .empty-text {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes modalEnter {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 12px;
+            }
+
+            .modal {
+                padding: 20px 16px 16px;
+                border-radius: 26px;
+            }
+
+            h1 {
+                font-size: 1.45rem;
+                margin-bottom: 18px;
+            }
+
+            .upload-box {
+                padding: 26px 14px;
+                border-radius: 22px;
+            }
+
+            .upload-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 18px;
+            }
+
+            .preview-card img {
+                max-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="screen-glow" aria-hidden="true"></div>
+
+    <main class="modal-shell">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+            <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close upload modal">&times;</button>
+            <h1 id="uploadTitle">Upload Receipt</h1>
+
+            <label class="upload-box" id="uploadBox" for="receiptInput">
+                <div class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 16V5"></path>
+                        <path d="M7.5 9.5 12 5l4.5 4.5"></path>
+                        <path d="M5 18.5h14"></path>
+                    </svg>
+                </div>
+                <p class="upload-title">Upload receipt image</p>
+                <p class="upload-subtitle">Click to browse or take a photo</p>
+            </label>
+
+            <input class="visually-hidden" id="receiptInput" type="file" accept="image/*" capture="environment">
+
+            <div class="spinner-wrap" id="spinnerWrap" aria-live="polite">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Scanning receipt...</span>
+            </div>
+
+            <section class="preview-card hidden" id="previewCard">
+                <p class="section-label">Preview</p>
+                <img id="previewImage" alt="Receipt preview">
+            </section>
+
+            <section class="ocr-card" id="ocrCard">
+                <p class="section-label">Extracted Text</p>
+                <p class="empty-text" id="ocrPlaceholder">Upload a receipt image to preview it and scan the text.</p>
+                <p class="ocr-text hidden" id="ocrOutput"></p>
+            </section>
+
+            <section class="ocr-card hidden" id="parsedItemsCard">
+                <p class="section-label">Parsed Items</p>
+                <table id="itemsTable" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr sstyle="border-bottom: 2px solid var(--green-border);">
+                            <th style="text-align: left; padding: 8px; color: var(--green);">Item Name</th>
+                            <th style="text-align: center; padding: 8px; color: var(--green);">Qty</th>
+                            <th style="text-align: right; padding: 8px; color: var(--green);">Date</th>
+                            <th style="text-align: right; padding: 8px; color: var(--green);">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsTableBody"></tbody>
+                </table>
+                <button id="submitItemsBtn" style="width: 100%; margin-top: 12px; padding: 10px; background: var(--green); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">View Tracker</button>
+            </section>
+        </section>
+    </main>
+<script>
+const receiptInput = document.getElementById("receiptInput");
+const uploadBox = document.getElementById("uploadBox");
+const previewCard = document.getElementById("previewCard");
+const previewImage = document.getElementById("previewImage");
+const spinnerWrap = document.getElementById("spinnerWrap");
+const ocrPlaceholder = document.getElementById("ocrPlaceholder");
+const ocrOutput = document.getElementById("ocrOutput");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const parsedItemsCard = document.getElementById("parsedItemsCard");
+const itemsTableBody = document.getElementById("itemsTableBody");
+const submitItemsBtn = document.getElementById("submitItemsBtn");
+
+let parsedItems = [];
+let isSubmitting = false;
+let receiptDate = null; // Store the receipt date
+
+/* ---------------- RESET ---------------- */
+function resetView() {
+    receiptInput.value = "";
+    previewCard.classList.add("hidden");
+    spinnerWrap.classList.remove("is-visible");
+    ocrOutput.textContent = "";
+    ocrOutput.classList.add("hidden");
+    ocrPlaceholder.textContent = "Upload a receipt image.";
+    ocrPlaceholder.classList.remove("hidden");
+    uploadBox.classList.remove("is-active");
+    parsedItemsCard.classList.add("hidden");
+    itemsTableBody.innerHTML = "";
+    parsedItems = [];
+}
+
+/* ---------------- CLEAN TEXT ---------------- */
+function cleanReceiptText(text) {
+    return text
+        .replace(/[^\w\s₹.,x×\n-]/gi, " ")
+        .replace(/\s+/g, " ")
+        .replace(/\n{2,}/g, "\n")
+        .toLowerCase()
+        .trim();
+}
+
+/* ---------------- DATE ---------------- */
+function extractReceiptDate(text) {
+    const match = text.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/);
+    return match ? match[0].replace(/-/g, "/") : null;
+}
+
+/* ---------------- PARSE LINE ---------------- */
+function parseLineToItem(rawLine) {
+    let line = rawLine
+        .replace(/[^\w\s₹.,x×-]/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    if (!line) return null;
+
+    // Ignore unwanted lines
+    const ignoreWords = [
+        "total", "subtotal", "gst", "tax", "invoice",
+        "bill", "cash", "change", "thank", "customer",
+        "phone", "address", "payment", "balance", "store"
+    ];
+    if (ignoreWords.some(word => line.toLowerCase().includes(word))) {
+        return null;
+    }
+
+    // Extract price
+    const priceMatch = line.match(/(\d+\.\d{1,2}|\d+)$/);
+    if (!priceMatch) return null;
+
+    const amount = parseFloat(priceMatch[1]);
+    if (isNaN(amount)) return null;
+
+    line = line.replace(priceMatch[1], "").trim();
+
+    // Extract quantity
+    let quantity = 1;
+    const qtyMatch = line.match(/(\d+(\.\d+)?)\s?(kg|g|l|ml|pcs|x)?$/i);
+    if (qtyMatch) {
+        quantity = parseFloat(qtyMatch[1]);
+        line = line.replace(qtyMatch[0], "").trim();
+    }
+
+    // Remove leftover numbers
+    line = line.replace(/\d+/g, "").trim();
+    if (!line || line.length < 2) return null;
+
+    return {
+        name: line.charAt(0).toUpperCase() + line.slice(1),
+        quantity,
+        amount
+    };
+}
+
+/* ---------------- PARSE RECEIPT ---------------- */
+function parseReceiptText(text) {
+    const cleaned = cleanReceiptText(text);
+    const lines = cleaned.split("\n").map(l => l.trim()).filter(Boolean);
+
+    const items = [];
+
+    for (let line of lines) {
+        const item = parseLineToItem(line);
+        if (item) items.push(item);
+    }
+
+    return {
+        items,
+        date: extractReceiptDate(cleaned)
+    };
+}
+
+/* ---------------- DISPLAY ---------------- */
+function displayParsedItems(date) {
+    itemsTableBody.innerHTML = "";
+
+    if (!parsedItems.length) {
+        parsedItemsCard.classList.add("hidden");
+        return;
+    }
+
+    parsedItems.forEach(item => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td style="padding:8px;">${item.name}</td>
+            <td style="padding:8px;text-align:center;">${item.quantity}</td>
+            <td style="padding:8px;text-align:right;">${date || "-"}</td>
+            <td style="padding:8px;text-align:right;">₹${item.amount}</td>
+        `;
+
+        itemsTableBody.appendChild(row);
+    });
+
+    parsedItemsCard.classList.remove("hidden");
+}
+
+/* ---------------- SAVE ---------------- */
+function saveParsedItems(date) {
+    const stored = JSON.parse(localStorage.getItem("inventoryItems") || "[]");
+
+    const saved = parsedItems.map((item, i) => ({
+        id: Date.now() + i,
+        name: item.name,
+        quantity: item.quantity,
+        price: item.amount,
+        purchaseDate: date || new Date().toISOString().split("T")[0],
+        used: false
+    }));
+
+    localStorage.setItem("inventoryItems", JSON.stringify([...saved, ...stored]));
+}
+
+/* ---------------- OCR + PARSE ---------------- */
+async function scanReceipt(file) {
+    spinnerWrap.classList.add("is-visible");
+    ocrPlaceholder.textContent = "Scanning receipt...";
+
+    try {
+        const formData = new FormData();
+        formData.append('receipt', file);
+
+        const response = await fetch('/api/scan-receipt', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.error || 'Scanning failed');
+        }
+
+        if (result.message && result.message.includes('no valid grocery items')) {
+            ocrPlaceholder.textContent = result.message;
+            ocrOutput.classList.add("hidden");
+            spinnerWrap.classList.remove("is-visible");
+            return;
+        }
+
+        // Display extracted items from backend with checkboxes
+        parsedItems = result.items.map(item => ({
+            name: item.name,
+            quantity: 1,
+            amount: item.cost,
+            category: item.category,
+            expiry_date: item.expiry_date,
+            purchase_date: item.purchase_date,  // Include purchase date from bill
+            selected: true  // Default to selected
+        }));
+        
+        // Store receipt date for later use
+        if (parsedItems.length > 0 && parsedItems[0].purchase_date) {
+            receiptDate = parsedItems[0].purchase_date;
+        }
+
+        // Display items with checkboxes
+        displayExtractedItemsWithCheckboxes(parsedItems);
+        ocrOutput.classList.remove("hidden");
+        ocrPlaceholder.classList.add("hidden");
+
+    } catch (err) {
+        console.error(err);
+        ocrPlaceholder.textContent = "Scanning failed: " + err.message;
+    }
+
+    spinnerWrap.classList.remove("is-visible");
+}
+
+function displayExtractedItemsWithCheckboxes(items) {
+    let html = '<div style="margin-top: 20px; font-size: 20px;">';
+    html += '<h3 style="font-size: 22px;">Select items to add to tracker:</h3>';
+    html += '<div style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-top: 10px;">';
+    
+    items.forEach((item, index) => {
+        html += `
+            <div style="padding: 10px; border-bottom: 1px solid #eee; display: flex; align-items: center;">
+                <input type="checkbox" id="item-${index}" checked onchange="toggleItemSelection(${index})" style="margin-right: 10px;">
+                <label for="item-${index}" style="flex: 1;">
+                    <strong style="font-size: 20px;">${item.name}</strong><br>
+                    <small style="font-size: 18px;">Category: ${item.category} | Price: ₹${item.amount} | Expiry: ${item.expiry_date}</small>
+                </label>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    html += '<button onclick="submitSelectedItems()" style="margin-top: 10px; padding: 10px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; font-size: 20px;">Add Selected Items to Tracker</button>';
+    html += '</div>';
+    
+    ocrOutput.innerHTML = html;
+}
+
+function toggleItemSelection(index) {
+    parsedItems[index].selected = !parsedItems[index].selected;
+}
+
+async function submitSelectedItems() {
+    // Set submission flag immediately to prevent any race conditions
+    if (isSubmitting) {
+        alert('Items are already being added. Please wait...');
+        return;
+    }
+    isSubmitting = true;
+    
+    const selectedItems = parsedItems.filter(item => item.selected);
+    
+    if (selectedItems.length === 0) {
+        isSubmitting = false;
+        alert('Please select at least one item to add to the tracker.');
+        return;
+    }
+    
+    // Disable button to prevent double submission
+    const submitButton = document.querySelector('button[onclick="submitSelectedItems()"]');
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Adding items...';
+    }
+    
+    let successCount = 0;
+    let failCount = 0;
+    
+    // Send all items in a single batch request
+    try {
+        const response = await fetch('/api/items/batch', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                items: selectedItems.map(item => ({
+                    name: item.name,
+                    category: item.category,
+                    quantity: item.quantity,
+                    purchaseDate: item.purchase_date || new Date().toISOString().split('T')[0], // Use purchase date from bill if available
+                    expiryDate: item.expiry_date,
+                    price: item.amount,
+                    storage: item.category === 'Dairy' || item.category === 'Vegetable' || item.category === 'Fruit' ? 'fridge' : 'pantry',
+                    from_receipt: true
+                }))
+            })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            successCount = data.success_count || selectedItems.length;
+            failCount = data.fail_count || 0;
+        } else {
+            failCount = selectedItems.length;
+        }
+    } catch (err) {
+        failCount = selectedItems.length;
+        console.error('Error adding items:', err);
+    }
+    
+    if (successCount > 0) {
+        alert(`Successfully added ${successCount} items to the tracker!${failCount > 0 ? ` (${failCount} failed)` : ''}`);
+        window.location.href = '/dashboard';
+    } else {
+        alert('Failed to add items to tracker. Please try again.');
+        // Reset flag and re-enable button if failed
+        isSubmitting = false;
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Add Selected Items to Tracker';
+        }
+    }
+}
+
+/* ---------------- EVENTS ---------------- */
+receiptInput.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+
+    const url = URL.createObjectURL(file);
+    previewImage.src = url;
+    previewCard.classList.remove("hidden");
+    uploadBox.classList.add("is-active");
+
+    await scanReceipt(file);
+});
+
+submitItemsBtn.addEventListener("click", () => {
+    window.location.href = "/dashboard";
+});
+
+closeModalBtn.addEventListener("click", resetView);
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") resetView();
+});
+</script>
+
+   </body>
+</html>

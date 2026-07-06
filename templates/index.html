@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh2Finish Dashboard</title>
+    <link rel="stylesheet" href="../static/style.css">
+    <style>
+        .nav-bar {
+            background: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2f8f4e;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-link {
+            color: #143020;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #2f8f4e;
+        }
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2f8f4e;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .profile-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(47, 143, 78, 0.3);
+        }
+        .nav-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .profile-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-brand">Fresh2Finish</div>
+        <div class="nav-links">
+            <div class="profile-icon" onclick="window.location.href='/profile'" id="profileIcon">U</div>
+            <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+    <main class="dashboard">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Fresh2Finish</p>
+                <h1>Food Freshness Tracker</h1>
+                <p class="hero-copy">Monitor stock health, catch expiring items early, and reduce waste before it hits your bottom line.</p>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Summary statistics">
+            <article class="summary-card total">
+                <span class="summary-label">Total Items</span>
+                <strong class="summary-value" id="totalItems">0</strong>
+            </article>
+            <article class="summary-card fresh">
+                <span class="summary-label">Fresh</span>
+                <strong class="summary-value" id="freshItems">0</strong>
+            </article>
+            <article class="summary-card expiring">
+                <span class="summary-label">Expiring Soon</span>
+                <strong class="summary-value" id="expiringItems">0</strong>
+            </article>
+            <article class="summary-card waste">
+                <span class="summary-label">Waste Loss</span>
+                <strong class="summary-value" id="wasteLoss">₹0</strong>
+            </article>
+        </section>
+
+        <section class="warning-banner" id="warningBanner" aria-live="polite">
+            <strong>0 items expired</strong>
+            <span>₹0 wasted. Consider removing them.</span>
+        </section>
+
+        <section class="toolbar">
+            <div class="toolbar-row">
+                <div class="filter-group" role="tablist" aria-label="Filter items by status">
+                    <button class="filter-btn active" type="button" data-filter="All">All</button>
+                    <button class="filter-btn" type="button" data-filter="Fresh">Fresh</button>
+                    <button class="filter-btn" type="button" data-filter="Expiring">Expiring</button>
+                    <button class="filter-btn" type="button" data-filter="Expired">Expired</button>
+                </div>
+
+                <div class="action-group">
+                    <button class="action-btn primary-action" type="button" id="addBtn">Add Item</button>
+                    <button class="action-btn secondary-action" type="button" id="deleteAllBtn">Delete All</button>
+                    <a class="action-btn secondary-action" href="../static/scan-bill.html">Scan Bill</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="items-section">
+            <div class="table-shell">
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Used</th>
+                            <th>Action</th>
+                            <th>Quantity</th>
+                            <th>Category</th>
+                            <th>Expiry Date</th>
+                            <th>Days Left</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+        <section class="modal bottom-sheet" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <div>
+                    <p class="eyebrow">Inventory Entry</p>
+                    <h2 id="modalTitle">Add Item to Tracker</h2>
+                </div>
+                <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close add item form">&times;</button>
+            </div>
+
+            <form class="item-form" id="itemForm">
+                <label class="form-field full">
+                    <span>Item Name</span>
+                    <input type="text" name="itemName" placeholder="e.g. Milk" required>
+                </label>
+
+                <label class="form-field half">
+                    <span>Category</span>
+                    <select name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruit">Fruit</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Meat">Meat</option>
+                        <option value="Bakery">Bakery</option>
+                        <option value="Pantry">Pantry</option>
+                        <option value="Beverages">Beverages</option>
+                    </select>
+                </label>
+
+                <label class="form-field half">
+                    <span>Unit</span>
+                    <select name="unit" required>
+                        <option value="">Select unit</option>
+                        <option value="pcs">Pieces</option>
+                        <option value="kg">Kilograms</option>
+                        <option value="g">Grams</option>
+                        <option value="L">Litres</option>
+                        <option value="ml">Millilitres</option>
+                        <option value="packs">Packs</option>
+                        <option value="boxes">Boxes</option>
+                    </select>
+                </label>
+
+                <fieldset class="form-field storage-field full">
+                    <legend>Storage</legend>
+                    <div class="storage-options">
+                        <label class="storage-option">
+                            <input type="radio" name="storage" value="Fridge" required>
+                            <span>
+                               <img src="../static/icons/fridge.svg" alt="Fridge">
+                                Fridge
+                            </span>
+                        </label>
+                        <label class="storage-option">
+                            <input type="radio" name="storage" value="Pantry" required>
+                            <span>
+                                <img src="../static/icons/pantry.svg" alt="Pantry">
+                                Pantry
+                            </span>
+                        </label>
+                        <label class="storage-option">
+                            <input type="radio" name="storage" value="Freezer" required>
+                            <span>
+                                <img src="../static/icons/freezer.svg" alt="Freezer">
+                                Freezer
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <label class="form-field half">
+                    <span>Purchase Date</span>
+                    <input type="date" name="purchaseDate" required>
+                </label>
+
+                <label class="form-field half">
+                    <span>Quantity</span>
+                    <input type="number" name="quantity" min="1" step="1" placeholder="0" required>
+                </label>
+
+                <label class="form-field half">
+                    <span>Price</span>
+                    <input type="number" name="price" min="0" step="0.01" placeholder="0" required>
+                </label>
+
+                <button class="submit-btn full" type="submit">Add to Tracker</button>
+            </form>
+        </section>
+    </div>
+
+<script src="../static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+RAW OCR TEXT (1297 chars):
+* TAX INVOICE (Card) *
+
+BR No 15149
+
+Date 07-06-26 1114 AM
+
+Operator  shinsha
+
+Sno Item
+
+MRP
+
+Rate
+
+Qty
+
+Amt
+
+>
+
+\ Mango Banganapalli
+
+-
+
+69.00
+
+1.290
+
+89.01
+
+HSN : 08045040 GST:0%
+
+2 Monaco Classic Biscuit 52.2g
+
+10
+
+9.50
+
+1.000
+
+9.50
+
+HSN : 19059020 GST:5 %
+
+3 Little Cow Full Cream Milk 500ml Po
+
+1
+
+37.00
+
+1.000
+
+37.00
+
+HSN : 04012000 GST:0%
+
+4 Britannia Gobbles Choco Chill Cake
+
+30
+
+21.90
+
+2.000
+
+43.80
+
+HSN : 19059010 GST:5%
+
+5 Britannia Marie Gold 117g
+
+19.00
+
+1.000
+
+19.00
+
+6 Lemon
+
+HSN : 19053100
+
+GST: 5%
+
+149.00 0.185
+
+27.57
+
+HSN : 08045040
+
+GST :0%
+
+7 Carrot Local
+
+9.00
+
+HSN : 07096010
+
+0.505
+
+29.80
+
+8 Cauliflower Pc
+
+GST :0%
+
+5.00
+
+1.000
+
+35.00
+
+HSN : 08045040
+
+GST: 0%
+
+9 Tomato Local (nadu
+
+)
+
+49.00
+
+0.610
+
+29.89
+
+10 Potato
+
+HSN : 07032000
+
+=
+
+GST: 0%
+
+.
+
+0.860
+
+24.94
+
+HSN : 07011000 GsT :0
+
+11 Greens Methi Leaves
+
+-
+
+22.00 2.008
+
+HSN : 71031032
+
+44.00
+
+12 Coriander Leaves
+
+GET: 0%
+
+12.00
+
+1.000
+
+12.00
+
+HSN : 7103 1032
+
+GST :0%
+
+13 Mint Leaves
+
+8.00
+
+1.000
+
+8.00
+
+HSN : 71031032
+
+GST:0%
+
+14 Cabbage Kg
+
+35.00
+
+0.815
+
+28.53
+
+HSN : 0704 1000
+
+GST:0%
+
+15 Papaya
+
+-
+
+49.00
+
+1.500
+
+73.50
+
+HSN : 08072000
+
+GST ‘0%
+
+Counter : 2
+
+Total: Rs
+
+511.54
+
+Tot Bags : 1
+
+Tot Qty 15.765
+
+Kgs - 5.765
+
+Nos - 10.000
+
+eos et cee cee w ewe we meee ew eeeces weweweee
+
+| You Save :
+
+21.70 |
+
+See
+
+
+==================================================
+
+CLEANED OCR TEXT (1152 chars):
+TAX INVOICE (Card)
+BR No 15149
+Date 07-06-26 1114 AM
+Operator shinsha
+Sno Item
+MRP
+Rate
+Qty
+Amt
+Mango Banganapalli
+69.00
+1.290
+89.01
+HSN : 08045040 GST:0%
+2 Monaco Classic Biscuit 52.2g
+9.50
+1.000
+9.50
+HSN : 19059020 GST:5 %
+3 Little Cow Full Cream Milk 500ml Po
+37.00
+1.000
+37.00
+HSN : 04012000 GST:0%
+4 Britannia Gobbles Choco Chill Cake
+21.90
+2.000
+43.80
+HSN : 19059010 GST:5%
+5 Britannia Marie Gold 117g
+19.00
+1.000
+19.00
+6 Lemon
+HSN : 19053100
+GST: 5%
+149.00 0.185
+27.57
+HSN : 08045040
+GST :0%
+7 Carrot Local
+9.00
+HSN : 07096010
+0.505
+29.80
+8 Cauliflower Pc
+GST :0%
+5.00
+1.000
+35.00
+HSN : 08045040
+GST: 0%
+9 Tomato Local (nadu
+49.00
+0.610
+29.89
+10 Potato
+HSN : 07032000
+GST: 0%
+0.860
+24.94
+HSN : 07011000 GsT :0
+11 Greens Methi Leaves
+22.00 2.008
+HSN : 71031032
+44.00
+12 Coriander Leaves
+GET: 0%
+12.00
+1.000
+12.00
+HSN : 7103 1032
+GST :0%
+13 Mint Leaves
+8.00
+1.000
+8.00
+HSN : 71031032
+GST:0%
+14 Cabbage Kg
+35.00
+0.815
+28.53
+HSN : 0704 1000
+GST:0%
+15 Papaya
+49.00
+1.500
+73.50
+HSN : 08072000
+GST  0%
+Counter : 2
+Total: Rs
+511.54
+Tot Bags : 1
+Tot Qty 15.765
+Kgs - 5.765
+Nos - 10.000
+eos et cee cee w ewe we meee ew eeeces weweweee
+You Save :
+21.70
+See
+
+==================================================
+
+EXTRACTION DEBUG:
+Using purchase date from bill: 2026-06-07
+Total OCR lines: 102
+First 20 lines of OCR text:
+Line 0: TAX INVOICE (Card)
+Line 1: BR No 15149
+Line 2: Date 07-06-26 1114 AM
+Line 3: Operator shinsha
+Line 4: Sno Item
+Line 5: MRP
+Line 6: Rate
+Line 7: Qty
+Line 8: Amt
+Line 9: Mango Banganapalli
+Line 10: 69.00
+Line 11: 1.290
+Line 12: 89.01
+Line 13: HSN : 08045040 GST:0%
+Line 14: 2 Monaco Classic Biscuit 52.2g
+Line 15: 9.50
+Line 16: 1.000
+Line 17: 9.50
+Line 18: HSN : 19059020 GST:5 %
+Line 19: 3 Little Cow Full Cream Milk 500ml Po
+Found 0 lines with prices and potential item names
+Total extracted items (user-specified vegetables/fruits only): 0
+Added item without direct price match (strict extraction): lemon, price: 27.57
+Added item without direct price match (strict extraction): cauliflower, price: 35.0
+Added item without direct price match (strict extraction): tomato, price: 29.89
+Added item without direct price match (strict extraction): potato, price: 24.94
+Added item without direct price match (strict extraction): greens, price: 44.0
+Added item without direct price match (strict extraction): methi, price: 44.0
+Added item without direct price match (strict extraction): coriander, price: 12.0
+Added item without direct price match (strict extraction): mint, price: 8.0
+Added item without direct price match (strict extraction): cabbage, price: 28.53
+Added item without direct price match (strict extraction): carrot, price: 29.8
+Added item without direct price match (strict extraction): mango, price: 89.01
+Added item without direct price match (strict extraction): papaya, price: 73.5
+Total extracted items after strict extraction: 12
+
+==================================================
+

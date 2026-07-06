@@ -1,0 +1,133 @@
+keyword,category,storage,shelf_life_days,notes
+bread,Bakery,freezer,90,
+bread,Bakery,fridge,14,Texture changes
+cake,Bakery,fridge,5,
+pastry,Bakery,fridge,3,
+biscuit,Bakery,pantry,60,
+bread,Bakery,pantry,4,
+bun,Bakery,pantry,4,
+cookies,Bakery,pantry,30,
+croissant,Bakery,pantry,2,
+beer,Beverages,fridge,180,
+juice,Beverages,fridge,7,Opened
+coffee,Beverages,pantry,180,Ground
+juice,Beverages,pantry,365,Unopened tetra pack
+soda,Beverages,pantry,270,
+tea,Beverages,pantry,365,
+water,Beverages,pantry,730,
+wine,Beverages,pantry,1095,Unopened
+jam,Canned Goods,fridge,180,Opened
+ketchup,Canned Goods,fridge,180,Opened
+mayonnaise,Canned Goods,fridge,60,Opened
+sauce,Canned Goods,fridge,180,Opened
+canned beans,Canned Goods,pantry,730,
+canned tomato,Canned Goods,pantry,540,
+canned tuna,Canned Goods,pantry,1095,
+honey,Canned Goods,pantry,1825,
+jam,Canned Goods,pantry,365,Unopened
+pickle,Canned Goods,pantry,365,
+butter,Dairy,freezer,270,
+cheese,Dairy,freezer,180,
+milk,Dairy,freezer,90,Quality drops after thaw
+paneer,Dairy,freezer,60,
+yogurt,Dairy,freezer,60,
+butter,Dairy,fridge,30,
+cheese,Dairy,fridge,21,Hard cheese lasts longer
+cream,Dairy,fridge,7,
+curd,Dairy,fridge,7,
+ghee,Dairy,fridge,365,
+milk,Dairy,fridge,7,"Opened or unopened, refrigerated"
+paneer,Dairy,fridge,5,
+yogurt,Dairy,fridge,14,
+ghee,Dairy,pantry,90,Unopened jar
+frozen pizza,Frozen,freezer,180,
+frozen vegetables,Frozen,freezer,240,
+ice cream,Frozen,freezer,60,
+apple,Fruits,fridge,30,
+avocado,Fruits,fridge,7,After ripening
+banana,Fruits,fridge,9,Skin browns but flesh fine
+berries,Fruits,fridge,5,
+grapes,Fruits,fridge,7,
+lemon,Fruits,fridge,30,
+lime,Fruits,fridge,30,
+mango,Fruits,fridge,7,After ripening
+orange,Fruits,fridge,21,
+papaya,Fruits,fridge,7,
+pineapple,Fruits,fridge,5,Cut
+strawberries,Fruits,fridge,5,
+strawberry,Fruits,fridge,5,
+watermelon,Fruits,fridge,5,Cut
+apple,Fruits,pantry,7,
+avocado,Fruits,pantry,4,
+banana,Fruits,pantry,5,
+mango,Fruits,pantry,5,Until ripe
+orange,Fruits,pantry,7,
+beef,Meat & Fish,freezer,180,
+chicken,Meat & Fish,freezer,270,
+fish,Meat & Fish,freezer,180,
+mutton,Meat & Fish,freezer,180,
+pork,Meat & Fish,freezer,180,
+shrimp,Meat & Fish,freezer,180,
+bacon,Meat & Fish,fridge,7,
+beef,Meat & Fish,fridge,3,
+chicken,Meat & Fish,fridge,2,"Raw, USDA guideline"
+egg,Meat & Fish,fridge,35,
+eggs,Meat & Fish,fridge,35,Refrigerated raw eggs
+fish,Meat & Fish,fridge,2,
+mutton,Meat & Fish,fridge,3,
+pork,Meat & Fish,fridge,3,
+prawn,Meat & Fish,fridge,2,
+prawns,Meat & Fish,fridge,2,
+sausage,Meat & Fish,fridge,2,
+shrimp,Meat & Fish,fridge,2,
+atta,Other,pantry,180,
+dal,Other,pantry,730,
+flour,Other,pantry,365,
+lentils,Other,pantry,730,Dry
+noodles,Other,pantry,365,
+oil,Other,pantry,365,
+pasta,Other,pantry,730,Dry
+rice,Other,pantry,730,Uncooked
+salt,Other,pantry,1825,
+spices,Other,pantry,730,
+sugar,Other,pantry,1095,
+chocolate,Snacks,fridge,540,
+nuts,Snacks,fridge,180,
+almonds,Snacks,pantry,180,
+candy,Snacks,pantry,365,
+cashews,Snacks,pantry,180,
+chips,Snacks,pantry,60,
+chocolate,Snacks,pantry,365,
+namkeen,Snacks,pantry,60,
+nuts,Snacks,pantry,90,
+ginger,Vegetables,freezer,180,
+peas,Vegetables,freezer,240,
+beans,Vegetables,fridge,5,
+bell pepper,Vegetables,fridge,10,
+bhindi,Vegetables,fridge,5,
+brinjal,Vegetables,fridge,7,
+broccoli,Vegetables,fridge,5,
+cabbage,Vegetables,fridge,14,
+capsicum,Vegetables,fridge,10,
+carrot,Vegetables,fridge,21,
+cauliflower,Vegetables,fridge,7,
+chilli,Vegetables,fridge,14,
+cilantro,Vegetables,fridge,5,
+coriander,Vegetables,fridge,5,
+cucumber,Vegetables,fridge,7,
+curry leaves,Vegetables,fridge,7,
+eggplant,Vegetables,fridge,7,
+ginger,Vegetables,fridge,21,
+lettuce,Vegetables,fridge,7,
+mint,Vegetables,fridge,7,
+mushroom,Vegetables,fridge,5,
+mushrooms,Vegetables,fridge,5,
+okra,Vegetables,fridge,5,
+onion,Vegetables,fridge,60,Cut onions only
+peas,Vegetables,fridge,5,
+spinach,Vegetables,fridge,5,
+tomato,Vegetables,fridge,9,
+garlic,Vegetables,pantry,90,
+onion,Vegetables,pantry,30,Cool dry place
+potato,Vegetables,pantry,30,Dark cool place
+tomato,Vegetables,pantry,5,

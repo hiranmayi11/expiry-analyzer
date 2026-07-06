@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Fresh2Finish</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Expiry Analyzer</p>
+                <h1>Fresh2Finish</h1>
+                <p class="hero-copy">Login to view your grocery dashboard, track expiry dates, and reduce food waste.</p>
+            </div>
+            <button class="theme-toggle" type="button" id="themeToggle">Switch Theme</button>
+        </header>
+
+        <main class="auth-layout">
+            <section class="auth-panel intro-panel">
+                <h2>Keep every grocery item under control.</h2>
+                <p>Use your account to manage groceries saved in this browser, monitor what is about to expire, and estimate waste loss before it happens.</p>
+                <div class="feature-list">
+                    <div class="feature-chip">Personal dashboard</div>
+                    <div class="feature-chip">Expiry alerts</div>
+                    <div class="feature-chip">Waste tracking</div>
+                </div>
+            </section>
+
+            <section class="auth-panel forms-panel">
+                <form id="loginForm" class="auth-form">
+                    <h2>Welcome back</h2>
+                    <p class="form-copy">Login to continue to your dashboard.</p>
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" type="email" placeholder="you@example.com" required>
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" placeholder="Enter password" required>
+                    <button class="primary-button" type="submit">Login</button>
+                </form>
+
+                <p id="authMessage" class="message-text" aria-live="polite"></p>
+                <p class="switch-copy">New here? <a class="text-link" href="signup.html">Create an account</a></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
